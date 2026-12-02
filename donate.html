@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Support a Life | HomeFurAll</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-amber-50 text-gray-800">
+
+  <nav class="bg-white shadow-sm p-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-emerald-600">HomeFurAll</h1>
+      <div class="space-x-6">
+        <a href="index.html" class="hover:text-emerald-600">Home</a>
+        <a href="adopt.html" class="hover:text-emerald-600">Adopt</a>
+        <a href="donate.html" class="font-bold text-emerald-600 border-b-2 border-emerald-600">Donate</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-12 items-start">
+    
+    <section>
+      <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
+        <img src="https://images.unsplash.com/photo-1532598538979-eb0ae680973b?auto=format&fit=crop&q=80&w=800" alt="Injured dog" class="w-full h-72 object-cover">
+        <div class="p-8">
+          <span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Urgent Case</span>
+          <h4 class="text-2xl font-bold mt-2 mb-3 text-gray-900">Help "Sheru" Walk Again</h4>
+          <p class="text-gray-600 mb-8 leading-relaxed">
+            Sheru was found in Malad with a severe hip injury. He needs urgent surgery costing ₹15,000. 
+            Currently, your support has helped us reach 60% of our goal.
+          </p>
+          <div class="w-full bg-gray-200 rounded-full h-4 mb-4">
+            <div class="bg-emerald-500 h-4 rounded-full transition-all duration-1000" style="width: 60%"></div>
+          </div>
+          <div class="flex justify-between text-base font-bold text-gray-700">
+            <span>Raised: ₹9,000</span>
+            <span>Goal: ₹15,000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white p-8 rounded-3xl shadow-xl border border-emerald-50">
+      <h3 class="text-2xl font-bold mb-8 text-center text-gray-800">Secure Donation</h3>
+      
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <button type="button" onclick="setAmount(500)" class="border-2 border-emerald-600 text-emerald-600 py-3 rounded-xl hover:bg-emerald-600 hover:text-white transition-all font-bold text-lg active:scale-95">₹500</button>
+        <button type="button" onclick="setAmount(1000)" class="border-2 border-emerald-600 text-emerald-600 py-3 rounded-xl hover:bg-emerald-600 hover:text-white transition-all font-bold text-lg active:scale-95">₹1000</button>
+        <button type="button" onclick="setAmount(2000)" class="border-2 border-emerald-600 text-emerald-600 py-3 rounded-xl hover:bg-emerald-600 hover:text-white transition-all font-bold text-lg active:scale-95">₹2000</button>
+      </div>
+
+      <div class="space-y-6">
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Contribution Amount (₹)</label>
+          <input type="number" id="customAmount" placeholder="Enter amount" class="w-full border-2 border-gray-100 p-4 rounded-xl focus:border-emerald-500 focus:ring-0 outline-none transition-colors text-lg">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Full Name</label>
+          <input type="text" id="donorName" placeholder="Enter your name" class="w-full border-2 border-gray-100 p-4 rounded-xl focus:border-emerald-500 outline-none transition-colors text-lg">
+          
+          <div class="flex items-center gap-3 mt-4">
+            <input type="checkbox" id="isAnonymous" onchange="toggleAnonymous(this)" class="w-5 h-5 accent-emerald-600 cursor-pointer">
+            <label for="isAnonymous" class="text-sm font-semibold text-gray-600 cursor-pointer">Keep my contribution anonymous</label>
+          </div>
+        </div>
+
+        <div id="errorMessage" class="text-red-600 text-sm font-bold hidden text-center italic mt-2"></div>
+        
+        <button onclick="handleDonation()" class="w-full bg-emerald-600 text-white py-5 rounded-2xl font-bold text-xl hover:bg-emerald-700 shadow-lg transition transform active:scale-95 mt-4">
+          Proceed to Support
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = { 
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_SENDER_ID",
+        appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.setAmount = (amt) => {
+      document.getElementById('customAmount').value = amt;
+      document.getElementById('errorMessage').classList.add('hidden');
+    };
+
+    window.toggleAnonymous = (checkbox) => {
+      const nameInput = document.getElementById('donorName');
+      const errorDiv = document.getElementById('errorMessage');
+      errorDiv.classList.add('hidden');
+
+      if (checkbox.checked) {
+        nameInput.value = "Anonymous Donor";
+        nameInput.disabled = true;
+        nameInput.classList.add('bg-gray-50', 'text-gray-400');
+      } else {
+        nameInput.value = "";
+        nameInput.disabled = false;
+        nameInput.classList.remove('bg-gray-50', 'text-gray-400');
+      }
+    };
+
+    window.handleDonation = async () => {
+      const amount = parseFloat(document.getElementById('customAmount').value);
+      const name = document.getElementById('donorName').value;
+      const errorDiv = document.getElementById('errorMessage');
+
+      errorDiv.classList.add('hidden');
+      errorDiv.innerText = "";
+
+      if (isNaN(amount) || amount < 50) {
+        errorDiv.innerText = "The minimum contribution amount is ₹50.";
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+
+      if (!name.trim()) {
+        errorDiv.innerText = "Please provide your name or choose to remain anonymous.";
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "donations"), {
+          donorName: name,
+          currentAmount: amount,
+          timestamp: new Date(),
+          campaign: "Sheru Medical Fund"
+        });
+        
+        alert(`Thank you for your kindness! Your gift of ₹${amount} has been received.`);
+        window.location.href = "index.html"; 
+      } catch (e) {
+        errorDiv.innerText = "Connection error. Please try again.";
+        errorDiv.classList.remove('hidden');
+      }
+    };
+  </script>
+</body>
+<script src="bot.js"></script>
+</html>

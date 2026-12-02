@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animal Rescue Bot</title>
+    <style>
+        /* This part makes it look pretty */
+        body { font-family: sans-serif; background-color: #f4f4f4; }
+
+        #chat-button {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 60px; height: 60px; background: #27ae60;
+            border-radius: 50%; color: white; font-size: 30px;
+            text-align: center; line-height: 60px; cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        #chat-window {
+            position: fixed; bottom: 90px; right: 20px;
+            width: 320px; height: 450px; background: white;
+            border-radius: 15px; display: none; flex-direction: column;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3); overflow: hidden;
+        }
+
+        #header { background: #27ae60; color: white; padding: 15px; font-weight: bold; }
+        
+        #message-area { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; }
+
+        .msg { margin-bottom: 10px; padding: 10px; border-radius: 10px; max-width: 80%; }
+        .bot { background: #e8f5e9; align-self: flex-start; color: #2e7d32; }
+        .user { background: #27ae60; color: white; align-self: flex-end; }
+
+        #input-area { display: flex; border-top: 1px solid #ddd; padding: 10px; }
+        #user-input { flex: 1; border: none; outline: none; padding: 5px; }
+        #send-btn { background: none; border: none; cursor: pointer; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to the Animal Rescue Site</h1>
+    <p>Look at the bottom right to talk to our bot!</p>
+
+    <div id="chat-button" onclick="toggleChat()">🐾</div>
+
+    <div id="chat-window">
+        <div id="header">Rescue Helper 🐶</div>
+        <div id="message-area" id="logs">
+            <div class="msg bot">Hello! I only answer questions about animal rescue. How can I help?</div>
+        </div>
+        <div id="input-area">
+            <input type="text" id="user-input" placeholder="Type here..." onkeypress="checkEnter(event)">
+            <button id="send-btn" onclick="askBot()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        // This part makes it "smart"
+        function toggleChat() {
+            var win = document.getElementById('chat-window');
+            win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function checkEnter(e) {
+            if (e.key === 'Enter') askBot();
+        }
+
+        function askBot() {
+            var inputField = document.getElementById('user-input');
+            var msg = inputField.value.trim();
+            if (msg === "") return;
+
+            addMessage(msg, 'user');
+            inputField.value = "";
+
+            // The Bot's Thinking Logic
+            setTimeout(function() {
+                var reply = "";
+                var text = msg.toLowerCase();
+
+                if (text.includes("hurt") || text.includes("injured") || text.includes("emergency")) {
+                    reply = "🚨 CALL US NOW: 555-0123. We need to help that animal fast!";
+                } else if (text.includes("adopt")) {
+                    reply = "Yay! Check our 'Adopt' page to see all our dogs and cats.";
+                } else if (text.includes("donate") || text.includes("money")) {
+                    reply = "Thank you! Click the 'Donate' button at the top of our site.";
+                } else {
+                    reply = "I'm sorry, I only know about animal rescue. Ask me about adopting or injured animals!";
+                }
+
+                addMessage(reply, 'bot');
+            }, 600);
+        }
+
+        function addMessage(text, sender) {
+            var area = document.getElementById('message-area');
+            var div = document.createElement('div');
+            div.className = 'msg ' + sender;
+            div.innerText = text;
+            area.appendChild(div);
+            area.scrollTop = area.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>

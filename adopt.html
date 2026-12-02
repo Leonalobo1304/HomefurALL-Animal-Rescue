@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adopt a Pet | HomeFurAll</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <nav class="bg-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold text-emerald-600">
+      <a href="index.html">HomeFurAll</a>
+    </h1>
+    <div class="space-x-4">
+        <a href="index.html" class="hover:underline text-gray-600">Home</a>
+        <a href="adopt.html" class="font-bold text-emerald-600">Adopt</a>
+    </div>
+  </nav>
+
+  <section class="max-w-6xl mx-auto px-6 py-8">
+    <h2 class="text-3xl font-bold mb-2">Adoptable Pets</h2>
+    <p class="text-gray-600">Browse animals currently available for adoption in Mumbai.</p>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 mb-6">
+    <div class="bg-white p-4 rounded shadow flex gap-4 flex-wrap">
+      
+      <select id="typeFilter" class="border p-2 rounded bg-white">
+        <option value="all">All Animal Types</option>
+        <option value="Dog">Dogs</option>
+        <option value="Cat">Cats</option>
+      </select>
+
+      <select id="ageFilter" class="border p-2 rounded bg-white">
+        <option value="all">All Ages</option>
+        <option value="Puppy/Kitten">Puppy / Kitten</option>
+        <option value="Adult">Adult</option>
+        <option value="Senior">Senior</option>
+      </select>
+
+      <select id="locationFilter" class="border p-2 rounded bg-white">
+        <option value="all">All Mumbai Locations</option>
+        <option value="Andheri">Andheri</option>
+        <option value="Bandra">Bandra</option>
+        <option value="Dadar">Dadar</option>
+        <option value="Colaba">Colaba</option>
+        <option value="Powai">Powai</option>
+        <option value="Borivali">Borivali</option>
+      </select>
+
+      <button id="resetFilters" class="text-sm text-emerald-600 hover:underline">Clear Filters</button>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 pb-12">
+    <div id="petGrid" class="grid md:grid-cols-3 gap-6">
+      <p class="text-gray-500 animate-pulse">Loading amazing pets...</p>
+    </div>
+  </section>
+
+  <footer class="bg-emerald-600 text-white py-6 mt-12">
+    <div class="text-center text-sm">
+      © 2026 HomeFurAll • College Mini Project
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    // 1. YOUR FIREBASE CONFIG (Keep this consistent with your homepage)
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const petGrid = document.getElementById('petGrid');
+
+    // 2. FUNCTION TO RENDER CARDS
+    function createPetCard(pet) {
+      return `
+        <div class="bg-white rounded shadow p-4 transition hover:shadow-lg">
+          <img src="${pet.imageUrl || 'images/placeholder.jpg'}" alt="${pet.name}" class="w-full h-48 object-cover rounded mb-4" />
+          <h3 class="text-xl font-semibold mb-1">${pet.name}</h3>
+          <div class="flex gap-2 mb-2">
+            <span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded">${pet.type}</span>
+            <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded">${pet.ageGroup}</span>
+          </div>
+          <p class="text-sm text-gray-600"><b>Gender:</b> ${pet.gender}</p>
+          <p class="text-sm text-gray-600"><b>Location:</b> ${pet.location}</p>
+          <p class="text-sm text-gray-500 mt-2 line-clamp-2">${pet.description}</p>
+          <a href="pet-details.html?id=${pet.id}" class="inline-block mt-4 w-full text-center bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700">
+            View Details
+          </a>
+        </div>
+      `;
+    }
+
+    // 3. MAIN FUNCTION TO LOAD DATA
+    async function fetchPets() {
+      const type = document.getElementById('typeFilter').value;
+      const age = document.getElementById('ageFilter').value;
+      const loc = document.getElementById('locationFilter').value;
+
+      petGrid.innerHTML = '<p class="text-gray-500">Searching for pets...</p>';
+      
+      try {
+        const petsRef = collection(db, "pets");
+        let q = query(petsRef, where("isAdopted", "==", false));
+
+        const querySnapshot = await getDocs(q);
+        let petsHtml = "";
+        
+        querySnapshot.forEach((doc) => {
+          const pet = doc.data();
+          pet.id = doc.id;
+
+          // Client-side filtering logic
+          const matchesType = (type === 'all' || pet.type === type);
+          const matchesAge = (age === 'all' || pet.ageGroup === age);
+          const matchesLoc = (loc === 'all' || pet.location === loc);
+
+          if (matchesType && matchesAge && matchesLoc) {
+            petsHtml += createPetCard(pet);
+          }
+        });
+
+        petGrid.innerHTML = petsHtml || '<p class="col-span-3 text-center py-10 text-gray-500">No pets found matching these filters. Try broadening your search!</p>';
+        
+      } catch (error) {
+        console.error("Error fetching pets:", error);
+        petGrid.innerHTML = '<p class="text-red-500">Failed to load pets. Please check your Firebase connection.</p>';
+      }
+    }
+
+    // 4. EVENT LISTENERS
+    document.querySelectorAll('select').forEach(select => {
+      select.addEventListener('change', fetchPets);
+    });
+
+    document.getElementById('resetFilters').addEventListener('click', () => {
+        document.querySelectorAll('select').forEach(s => s.value = 'all');
+        fetchPets();
+    });
+
+    // Initial Load
+    fetchPets();
+  </script>
+  <script src="bot.js"></script>
+</body>
+</html>

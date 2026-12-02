@@ -1,0 +1,228 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{InvestIQ}
+
+\titleformat{\chapter}{\normalfont\huge\bfseries}{Chapter \thechapter}{1em}{}
+
+\begin{document}
+
+%------------------ TITLE PAGE ------------------
+\begin{titlepage}
+\centering
+
+{\Large The Bombay Salesian Society’s}\\[0.3
+cm]
+{\Large \textbf{DON BOSCO INSTITUTE OF TECHNOLOGY}}\\
+{\small An Autonomous Institute Affiliated to University of Mumbai}\\
+{\small Premier Automobiles Road, Kurla (W), Mumbai–70}\\[1cm]
+
+{\Huge \textbf{S.E. MINI PROJECT REPORT}}\\[1cm]
+
+{\Large On}\\[0.5cm]
+
+{\LARGE \textbf{INVESTIQ: AI–BASED FINANCIAL ADVISOR PLATFORM}}\\[1.5cm]
+
+\textbf{Submitted by:}\\
+Om Waghmare (63)\\
+Atharva Shimpi (44)\\
+Mihir Toke (58)\\
+Aryan Shukla (47)\\[1cm]
+
+Department of Computer Engineering\\[0.5cm]
+May 2026
+
+
+\end{titlepage}
+
+%------------------ CERTIFICATE ------------------
+\chapter*{Certificate}
+This is to certify that the project titled \textbf{“InvestIQ: AI–Based Financial Advisor Platform”} is a bonafide work completed by:
+
+\begin{itemize}
+\item Om Waghmare (Roll No. 63)
+\item Atharva Shimpi (Roll No. 44)
+\item Mihir Toke (Roll No. 58)
+\item Aryan Shukla (Roll No. 47)
+\end{itemize}
+
+under the guidance of Prof. Pooja Bansode, Department of Computer Engineering.
+
+\vspace{2cm}
+Examiner 1 \hfill Examiner 2
+
+\vspace{1cm}
+Prof. Dipti\\
+Head, Computer Engineering Department
+
+%------------------ ABSTRACT ------------------
+\chapter*{Abstract}
+InvestIQ is an AI–based investment assistant that unifies multi–asset portfolio tracking, financial learning, and AI–enabled guidance into one platform. Existing systems are fragmented across stocks, ETFs, crypto, and news.
+
+This system provides:
+\begin{itemize}
+\item Centralized financial dashboard
+\item Real-time analytics
+\item Personalized insights
+\item AI chatbot support
+\end{itemize}
+
+Technologies used include React.js, Node.js, and MongoDB. The system improves decision-making and financial clarity.
+\newpage 
+
+
+
+
+
+\tableofcontents
+\newpage
+
+%------------------ CHAPTER 1 ------------------
+\chapter{Introduction}
+
+\section{Background}
+Modern financial systems are distributed across multiple platforms making tracking difficult.
+
+\section{Motivation}
+Users rely on multiple apps, increasing confusion and poor decisions.
+
+\section{Problem Statement}
+No unified platform exists for investment tracking + AI assistance.
+
+\section{Objectives}
+\begin{itemize}
+\item Unified dashboard
+\item Real-time insights
+\item AI chatbot
+\item Financial education
+\item Goal tracking
+\end{itemize}
+
+\section{Scope}
+Includes portfolio tracking, news analytics, chatbot, and goals.
+
+%------------------ CHAPTER 2 ------------------
+\chapter{Literature Survey}
+
+\section{Existing Systems}
+Most apps are specialized (stocks, crypto, etc.)
+
+\section{Limitations}
+\begin{itemize}
+\item No unified dashboard
+\item Lack of AI support
+\item Poor beginner guidance
+\end{itemize}
+
+\section{Reviewed Papers}
+\textbf{Paper 1:} AI advisory system (limited integration)\\
+\textbf{Paper 2:} Portfolio visualization (no intelligence)\\
+\textbf{Paper 3:} Chatbot (no real-time data)\\
+\textbf{Paper 4:} Education platform (no practical tools)\\
+\textbf{Paper 5:} Crypto analytics (no full integration)
+
+\section{Comparison Table}
+\begin{tabular}{|c|c|c|}
+\hline
+Paper & Contribution & Gap \\
+\hline
+Das \& Mishra & AI Advisor & No dashboard \\
+Verma et al. & Visualization & No AI \\
+Banerjee & Chatbot & No portfolio \\
+Huang & Education & No real-time \\
+Patel & Crypto Analytics & No integration \\
+\hline
+\end{tabular}
+
+%------------------ CHAPTER 3 ------------------
+\chapter{Proposed System}
+
+\section{Algorithms}
+
+\textbf{Portfolio Net Worth:}
+\[
+NetWorth = \sum_{i=1}^{n} (Quantity_i \times Price_i)
+\]
+
+\textbf{Goal Progress:}
+\[
+Progress = \frac{Current}{Goal} \times 100
+\]
+
+\section{Requirements}
+\textbf{Software:} React.js, Node.js, MongoDB\\
+\textbf{Hardware:} Standard PC
+
+\section{Architecture}
+User $\rightarrow$ Frontend $\rightarrow$ Backend $\rightarrow$ Database $\rightarrow$ AI
+
+\section{Methodology}
+\begin{enumerate}
+\item Requirement Analysis
+\item API Integration
+\item Algorithm Design
+\item System Design
+\item Development
+\item Testing
+\item Documentation
+\end{enumerate}
+
+%------------------ CHAPTER 4 ------------------
+\chapter{Implementation}
+
+\section{Gantt Chart}
+\begin{tabular}{|c|c|}
+\hline
+Task & Timeline \\
+\hline
+Literature Review & Week 1-2 \\
+Design & Week 3-4 \\
+Development & Week 5-8 \\
+Testing & Week 9-10 \\
+Documentation & Week 11-12 \\
+\hline
+\end{tabular}
+
+\section{Modules}
+\begin{itemize}
+\item Dashboard
+\item Market News
+\item Goals
+\item Chatbot
+\end{itemize}
+
+%------------------ CONCLUSION ------------------
+\chapter*{Conclusion}
+InvestIQ integrates portfolio tracking, news, goals, and AI support into a single platform, improving financial decision-making.
+
+%------------------ REFERENCES ------------------
+\chapter*{References}
+\begin{enumerate}
+\item Achhardeep Kaur, Azadeh Noori Hoshyar, Vidya Saikrishna, Selena Firmin, Feng Xia. “Deepfake video
+detection:challenges and opportunities”, Volume 57, article number 159, pages 1–47, Springer (2024)
+57:159,doi: 10.1007/s10462-024-10810-6  (2021)
+\item M. S. Rana, M. N. Nobi, B. Murali and A. H. Sung, “Deepfake Detection : A Systematic Literature
+Review”, IEEE open Access journal, Vol 10, 2022, pages 1-5.
+
+\item Prerna Kumari, Vikas Kumar, “Deepfake Detection”, International Journal of Science and Research
+(IJSR), Volume 13 Issue 6, June 2024, Paper ID: SR24606012528.
+\item Rami Mubarak,Tariq Alsboui,Omar Alshaikh, Isa I. Dutse, Saad Khan And Simon Parkinson . “A
+Survey on the Detection and Impacts of Deepfakes in Visual, Audio, and Textual Formats”, IEEE
+Access, pages 1–33,vol 11, 2023.
+
+\end{enumerate}
+
+
+
+
+
+\end{document}

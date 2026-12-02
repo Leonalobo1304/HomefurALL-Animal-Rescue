@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HomeFurAll – Animal Rescue & Adoption</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-amber-50 text-gray-800">
+
+  <!-- 🔝 Navbar -->
+  <nav class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-emerald-600">HomeFurAll</h1>
+
+      <div class="space-x-6 hidden md:block">
+        <a href="adopt.html" class="hover:text-emerald-600">Adopt</a>
+        <a href="vets.html" class="hover:text-emerald-600">Vet Locator</a>
+        <a href="donate.html" class="hover:text-emerald-600">Donate</a>
+        <a href="login.html" class="font-semibold text-emerald-600">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🌟 Hero Section -->
+  <section class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+    
+    <div>
+      <h2 class="text-4xl font-bold leading-tight mb-4">
+        Rescue. <span class="text-emerald-600">Adopt.</span> Care.
+      </h2>
+
+      <p class="text-lg text-gray-600 mb-6">
+        HomeFurAll is a web-based animal rescue and adoption platform for Mumbai.
+        It provides verified listings, emergency vet support, and transparent donations.
+      </p>
+
+      <div class="flex gap-4">
+        <a href="adopt.html"
+           class="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition">
+          View Adoptable Pets
+        </a>
+
+        <a href="donate.html"
+           class="border border-emerald-600 text-emerald-600 px-6 py-3 rounded-lg hover:bg-emerald-50 transition">
+          Donate
+        </a>
+      </div>
+    </div>
+
+    <div class="hidden md:block">
+      <img
+        src="straydog.jpg"
+        alt="Rescued Dog"
+        class="rounded-xl shadow-lg"
+      />
+    </div>
+
+  </section>
+
+  <!-- 📊 Dynamic Stats Section -->
+  <section class="bg-white py-12">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      
+      <div>
+        <h3 class="text-3xl font-bold text-emerald-600" id="petsCount">0</h3>
+        <p class="text-gray-600">Pets Listed</p>
+      </div>
+
+      <div>
+        <h3 class="text-3xl font-bold text-emerald-600" id="adoptedCount">0</h3>
+        <p class="text-gray-600">Successful Adoptions</p>
+      </div>
+
+      <div>
+        <h3 class="text-3xl font-bold text-emerald-600" id="rescuerCount">0</h3>
+        <p class="text-gray-600">Verified Rescuers</p>
+      </div>
+
+      <div>
+        <h3 class="text-3xl font-bold text-emerald-600" id="donationAmount">₹0</h3>
+        <p class="text-gray-600">Donations Raised</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🐾 Features -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h3 class="text-3xl font-bold text-center mb-10">What We Offer</h3>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="bg-white p-6 rounded-xl shadow-sm">
+        <h4 class="text-xl font-semibold mb-2">Verified Adoptions</h4>
+        <p class="text-gray-600">
+          Genuine rescue listings from verified rescuers across Mumbai.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm">
+        <h4 class="text-xl font-semibold mb-2">Emergency Vet Locator</h4>
+        <p class="text-gray-600">
+          Quickly locate nearby veterinary clinics during emergencies.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm">
+        <h4 class="text-xl font-semibold mb-2">Transparent Donations</h4>
+        <p class="text-gray-600">
+          Donation campaigns with visible progress tracking.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🔚 Footer -->
+  <footer class="bg-emerald-600 text-white py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center text-sm">
+      © 2026 HomeFurAll • College Mini Project
+    </div>
+  </footer>
+
+  <!-- 🔥 Firebase + Dynamic Stats Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      query,
+      where
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    // 🔴 REPLACE with your Firebase config
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function loadStats() {
+      // Pets listed
+      const petsSnap = await getDocs(collection(db, "pets"));
+      document.getElementById("petsCount").innerText = petsSnap.size + "+";
+
+      // Successful adoptions
+      const adoptedQuery = query(
+        collection(db, "pets"),
+        where("isAdopted", "==", true)
+      );
+      const adoptedSnap = await getDocs(adoptedQuery);
+      document.getElementById("adoptedCount").innerText = adoptedSnap.size + "+";
+
+      // Verified rescuers
+      const rescuerQuery = query(
+        collection(db, "users"),
+        where("role", "==", "rescuer"),
+        where("isVerified", "==", true)
+      );
+      const rescuerSnap = await getDocs(rescuerQuery);
+      document.getElementById("rescuerCount").innerText = rescuerSnap.size + "+";
+
+      // Donations raised
+      const donationSnap = await getDocs(collection(db, "donations"));
+      let total = 0;
+      donationSnap.forEach(doc => {
+        total += doc.data().currentAmount || 0;
+      });
+      document.getElementById("donationAmount").innerText = "₹" + total;
+    }
+
+    loadStats();
+  </script>
+<script src="bot.js"></script>
+</body>
+</html>
